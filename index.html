@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday ♡</title>
+  <!-- Font: Cormorant Garamond (judul), Quicksand (teks), Dancing Script (surat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lapisan dekorasi: bintang, hati melayang, confetti -->
+  <div id="stars" aria-hidden="true"></div>
+  <div id="hearts" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Tombol musik (muncul setelah tombol pembuka ditekan) -->
+  <button id="musicBtn" class="glass music hidden" aria-label="Putar atau hentikan musik" title="Musik">♪</button>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main>
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="intro" class="page active">
+      <div class="glass card">
+        <p class="script">for you</p>
+        <h1>Happy Birthday pipi! ♡</h1>
+        <p class="sub">I Have a surprise for you...</p>
+        <button id="openBtn" class="btn">Open Your Surprise</button>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN UCAPAN -->
+    <section id="wish" class="page">
+      <div id="balloons" aria-hidden="true"></div>
+      <div class="glass card wide">
+        <h2>Happy Birthday</h2>
+        <!-- Nama bisa diubah: ganti di script.js (CONFIG.name) atau ketuk nama langsung di halaman -->
+        <p class="who"><span class="name" contenteditable="true" spellcheck="false"></span></p>
+        <div class="wish-text" id="wishText" contenteditable="true" spellcheck="false"></div>
+        <button class="btn next" data-go="gallery">See Our Memories</button>
+      </div>
+    </section>
+
+    <!-- 3. GALERI FOTO (foto diatur di script.js → CONFIG.photos) -->
+    <section id="gallery" class="page">
+      <h2 class="plain">A Little Gallery of You</h2>
+      <p class="sub">Ketuk foto untuk melihatnya lebih besar</p>
+      <div id="polaroids" class="polaroids"></div>
+      <button class="btn next" data-go="letter">A Letter For You</button>
+    </section>
+
+    <!-- 4. SURAT KECIL -->
+    <section id="letter" class="page">
+      <h2 class="plain">A Little Letter</h2>
+      <p class="sub" id="envHint">Ketuk amplopnya ♡</p>
+      <button id="envelope" class="envelope" aria-label="Buka surat">
+        <span class="flap"></span>
+        <span class="paper-peek"></span>
+        <span class="pocket"></span>
+        <span class="seal">♥</span>
+      </button>
+      <article id="letterCard" class="glass letter hidden">
+        <!-- Isi surat bisa diedit di script.js (CONFIG.letter) atau langsung di halaman -->
+        <div id="letterText" contenteditable="true" spellcheck="false"></div>
+        <button class="btn next" data-go="closing">One Last Thing</button>
+      </article>
+    </section>
+
+    <!-- 5. HALAMAN PENUTUP -->
+    <section id="closing" class="page">
+      <div class="glass card">
+        <h2>Once Again, Happy Birthday!</h2>
+        <p class="sub big">I hope your day is as beautiful as your heart.</p>
+        <button id="replayBtn" class="btn">Replay Surprise</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox foto -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Tutup">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+    <figure class="polaroid big" id="lbFig"></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <!-- Musik: taruh file di asset/music/birthday.mp3 -->
+  <audio id="bgm" src="birthday.mp3" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
